@@ -1,0 +1,516 @@
+
+/* =========================================
+   Catch Game — Estilos
+   Estrutura compatível com o HTML reescrito
+   ========================================= */
+
+/* ------------------------
+   Reset básico e tokens
+   ------------------------ */
+:root {
+    /* Paleta */
+    --bg: #0f1220;
+    --bg-soft: #161a2e;
+    --surface: #1c2140;
+    --surface-2: #23294f;
+    --text: #e8ecf7;
+    --text-soft: #c8cee2;
+    --muted: #9aa2c4;
+
+    /* Ações */
+    --primary: #4f7dfc;
+    --primary-700: #3b63d8;
+    --primary-300: #8fb0ff;
+
+    --accent-h: #1ec38b;     /* Jogador H */
+    --accent-v: #f77d22;     /* Jogador V */
+    --accent-xh: #1ec38b;    /* captura H */
+    --accent-xv: #f77d22;    /* captura V */
+
+    --danger: #ff4d6d;
+    --warning: #f0c020;
+
+    /* Bordas/efeitos */
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --shadow-1: 0 8px 24px rgba(0,0,0,0.25);
+    --shadow-2: 0 12px 40px rgba(0,0,0,0.35);
+
+    /* Tipografia */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    /* Tamanhos */
+    --max-w: 1100px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background:
+            radial-gradient(1200px 800px at 20% 0%, #121531 0%, #0d1024 50%, #0a0d1d 100%),
+            var(--bg);
+    line-height: 1.5;
+}
+
+/* ------------------------
+   Acessibilidade geral
+   ------------------------ */
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+[aria-live="polite"] {
+    border-left: 4px solid var(--primary);
+    padding-left: 12px;
+}
+
+/* ------------------------
+   Topo / Header
+   ------------------------ */
+
+.top-bar {
+    max-width: var(--max-w);
+    margin: 28px auto 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.top-bar h1 {
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-size: clamp(22px, 2.8vw, 32px);
+    background: linear-gradient(90deg, #fff, #9fb5ff 60%, #6b83ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.top-bar .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ------------------------
+   Contêiner principal
+   ------------------------ */
+
+.game-container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 8px 20px 28px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 980px) {
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ------------------------
+   Botões / Ações
+   ------------------------ */
+
+.action-buttons {
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    border: 1px solid #2b3260;
+    box-shadow: var(--shadow-1);
+    border-radius: var(--radius-m);
+    padding: 16px;
+    position: sticky;
+    top: 12px;
+    z-index: 1;
+}
+
+.action-buttons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 520px) {
+    .action-buttons ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn {
+    width: 100%;
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #0a0e1b;
+    background: #e8ecf7;
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 160ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    filter: brightness(0.95);
+}
+
+.btn-h {
+    background: linear-gradient(180deg, #24d39a, #1cb585);
+    color: #081217;
+}
+
+.btn-v {
+    background: linear-gradient(180deg, #ff934b, #f4781f);
+    color: #190e05;
+}
+
+.btn-reset {
+    background: linear-gradient(180deg, #ff6b88, #e14c66);
+    color: #2b0f15;
+}
+
+/* ------------------------
+   Painel de informações
+   ------------------------ */
+
+.info-panel {
+    background: linear-gradient(180deg, #182042, #151b38 30%, #0f1530 100%);
+    border: 1px solid #2a315a;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-1);
+    padding: 18px;
+    display: grid;
+    gap: 14px;
+}
+
+.info-panel h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: #dbe2ff;
+    letter-spacing: 0.3px;
+}
+
+.game-info .label {
+    color: var(--muted);
+    margin-right: 6px;
+}
+
+.game-info p {
+    margin: 6px 0;
+}
+
+.messages {
+    background: rgba(79, 125, 252, 0.08);
+    border: 1px dashed rgba(143, 176, 255, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--text);
+}
+
+.messages #message {
+    margin: 0;
+}
+
+/* Pontuação */
+.scores {
+    display: grid;
+    gap: 8px;
+}
+
+.score-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(35, 41, 79, 0.55);
+    border: 1px solid #2b3260;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.score-item strong {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: #fff;
+}
+
+/* Tags de jogador e captura */
+.player-tag,
+.capture-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0a0e1b;
+}
+
+.tag-h {
+    background: linear-gradient(180deg, var(--accent-h), #169e6d);
+    box-shadow: 0 0 0 2px rgba(30, 195, 139, 0.25) inset;
+}
+
+.tag-v {
+    background: linear-gradient(180deg, var(--accent-v), #cb671c);
+    box-shadow: 0 0 0 2px rgba(247, 125, 34, 0.25) inset;
+}
+
+.tag-xh {
+    background: linear-gradient(180deg, var(--accent-xh), #169e6d);
+    color: #061012;
+}
+
+.tag-xv {
+    background: linear-gradient(180deg, var(--accent-xv), #cb671c);
+    color: #150b06;
+}
+
+/* ------------------------
+   Seção do tabuleiro
+   ------------------------ */
+
+.board-section {
+    background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    border: 1px solid #2b3260;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-2);
+    padding: 18px;
+}
+
+.board-section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #dbe2ff;
+}
+
+/* Tabuleiro grid 8×8 */
+.grid-board {
+    --grid-gap: 6px;
+    --cell-bg: #0f1737;
+    --cell-border: #2c3567;
+    --cell-radius: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--grid-gap);
+    background: linear-gradient(180deg, #12173a, #0c1231);
+    border: 1px solid #2a315a;
+    border-radius: 16px;
+    padding: 12px;
+    user-select: none;
+}
+
+/* Células do tabuleiro (esperado que o JS crie .cell) */
+.grid-board .cell {
+    position: relative;
+    aspect-ratio: 1 / 1;            /* quadrado responsivo */
+    background: var(--cell-bg);
+    border: 1px solid var(--cell-border);
+    border-radius: var(--cell-radius);
+    box-shadow: inset 0 6px 14px rgba(0,0,0,0.35);
+    transition: transform 140ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.grid-board .cell:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.4), 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* Estados visuais de seleção / jogada */
+.cell.is-available {
+    background: linear-gradient(180deg, #1a2452, #162049);
+    border-color: #4f7dfc;
+    box-shadow: 0 0 0 2px rgba(79,125,252,0.38);
+}
+
+.cell.is-selected {
+    outline: 3px solid var(--primary);
+    outline-offset: -3px;
+}
+
+.cell.is-blocked {
+    opacity: 0.5;
+    filter: grayscale(30%);
+}
+
+/* Marcadores internos (pinos/peças) */
+.cell .piece {
+    position: absolute;
+    inset: 8%;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: clamp(16px, 2.8vw, 20px);
+    color: #081217;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* Peça H */
+.cell .piece.h {
+    background: linear-gradient(180deg, #24d39a, #1cb585);
+    box-shadow: 0 10px 18px rgba(30,195,139,0.35);
+    border: 2px solid rgba(30,195,139,0.55);
+}
+
+/* Peça V */
+.cell .piece.v {
+    background: linear-gradient(180deg, #ff934b, #f4781f);
+    box-shadow: 0 10px 18px rgba(247,125,34,0.35);
+    border: 2px solid rgba(247,125,34,0.55);
+}
+
+/* Capturas possíveis (X) — com intensidade variável via data-intensity */
+.cell .hint-x {
+    position: absolute;
+    inset: 22%;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-weight: 900;
+    color: #0b0f1c;
+    background: linear-gradient(180deg, #bcd1ff, #8fb0ff 80%);
+    border: 2px dashed rgba(143,176,255,0.55);
+    box-shadow: 0 8px 14px rgba(143,176,255,0.25);
+}
+
+/* Diferenciar H e V nas capturas */
+.cell .hint-x.h {
+    background: linear-gradient(180deg, var(--accent-xh), #169e6d);
+    border-style: solid;
+}
+
+.cell .hint-x.v {
+    background: linear-gradient(180deg, var(--accent-xv), #cb671c);
+    border-style: solid;
+}
+
+/* Intensidade de captura: 1–3 */
+.cell .hint-x[data-intensity="1"] { opacity: 0.55; }
+.cell .hint-x[data-intensity="2"] { opacity: 0.8; }
+.cell .hint-x[data-intensity="3"] { opacity: 1; }
+
+/* ------------------------
+   Legenda
+   ------------------------ */
+
+.legend-box {
+    margin-top: 14px;
+    background: linear-gradient(180deg, #151b38, #12173a);
+    border: 1px solid #2a315a;
+    border-radius: 12px;
+    box-shadow: var(--shadow-1);
+    padding: 12px 14px;
+}
+
+.legend-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #dbe2ff;
+}
+
+.legend-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+
+@media (max-width: 520px) {
+    .legend-box ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+.legend-box li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-soft);
+}
+
+/* ------------------------
+   Footer
+   ------------------------ */
+
+.footer-bar {
+    max-width: var(--max-w);
+    margin: 24px auto 40px;
+    padding: 14px 20px;
+    color: var(--muted);
+    border-top: 1px solid rgba(90, 100, 160, 0.25);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ------------------------
+   Utilitários
+   ------------------------ */
+
+.hidden {
+    display: none !important;
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+/* ------------------------
+   Estados com dados (ex.: status)
+   ------------------------ */
+
+/* Você pode alternar estas classes via script, se quiser um feedback visual no painel */
+
+.status-waiting #status,
+.waiting #status {
+    color: var(--muted);
+}
+
+.status-active #status,
+.active #status {
+    color: var(--primary);
+}
+
+.status-error #status,
+.error #status {
+    color: var(--danger);
+}
+
+.status-done #status,
+.done #status {
+    color: var(--accent-h);
+}
+
